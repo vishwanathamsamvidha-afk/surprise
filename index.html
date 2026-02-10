@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galentine Game 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe0ec, #fff0f5);
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  background: white;
+  width: 360px;
+  padding: 25px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.emoji {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 1.25rem;
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #ff758f;
+  color: white;
+}
+
+button:hover {
+  background: #ff4d6d;
+}
+
+.hidden {
+  display: none;
+}
+
+.final-btns {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+#no {
+  background: #adb5bd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="emoji" id="emoji">💖</div>
+
+  <h1 id="question">Hey Triveni 💕 Ready for a tiny game?</h1>
+
+  <div class="options" id="options">
+    <button onclick="next()">Yes, obviously 😌</button>
+    <button onclick="next()">Let’s gooo 💃</button>
+  </div>
+</div>
+
+<script>
+let step = 0;
+
+const data = [
+  {
+    emoji: "🤍",
+    question: "How did we first meet?",
+    options: ["📚 Studies", "👀 Judging", "😂 Laughing", "😭 Crying"],
+    message: "And somehow that moment turned into *us* 💫"
+  },
+  {
+    emoji: "🤣",
+    question: "What do we do the most together?",
+    options: ["Laugh till stomach hurts", "Overthink", "Support each other", "All of the above"],
+    message: "Basically chaos + comfort = friendship 💕"
+  },
+  {
+    emoji: "🫶",
+    question: "What kind of friends are we?",
+    options: ["Forever ones", "Ride or die", "Unbreakable", "All of these"],
+    message: "May our friendship grow longer… just like our ages 😌💖"
+  }
+];
+
+function next() {
+  if (step < data.length) {
+    const q = data[step];
+    document.getElementById("emoji").innerText = q.emoji;
+    document.getElementById("question").innerText = q.question;
+
+    const optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+
+    q.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.onclick = () => showMessage(q.message);
+      optDiv.appendChild(btn);
+    });
+
+    step++;
+  } else {
+    finalQuestion();
+  }
+}
+
+function showMessage(msg) {
+  document.getElementById("question").innerText = msg;
+  document.getElementById("options").innerHTML =
+    `<button onclick="next()">Next 💕</button>`;
+}
+
+function finalQuestion() {
+  document.getElementById("emoji").innerText = "💖";
+  document.getElementById("question").innerText =
+    "Triveni, will you be my Galentine? 💕";
+
+  document.getElementById("options").innerHTML = `
+    <div class="final-btns">
+      <button onclick="yes()">Yes 💖</button>
+      <button id="no" onmouseenter="runAway()">No 🙃</button>
+    </div>
+  `;
+}
+
+function yes() {
+  document.getElementById("emoji").innerText = "🎉💖🎉";
+  document.getElementById("question").innerText =
+    "YAY! Best Galentine ever 💕🫶";
+  document.getElementById("options").innerHTML = "";
+}
+
+function runAway() {
+  const btn = document.getElementById("no");
+  const x = Math.random() * 100 - 50;
+  const y = Math.random() * 60 - 30;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+</script>
+
+</body>
+</html>
